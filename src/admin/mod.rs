@@ -9,7 +9,7 @@ mod persist;
 
 pub(crate) use features::screen as features_screen;
 pub use node::PlaceSource;
-pub(crate) use node::{alias_listener, permission, picker_source, resource};
+pub(crate) use node::{alias_listener, permission, picker_source};
 pub(crate) use persist::persister;
 
 #[cfg(test)]
@@ -22,18 +22,15 @@ mod tests {
     use laterite_admin::picker::PickerSourceReg;
     use laterite_admin::{Permission, Resource};
     use laterite_core::testing::connect_test;
+    use laterite_core::Registry;
     use laterite_core::{Actor, Db};
-    use laterite_core::{Module, Registry};
     use laterite_core::{Record, SaveCx};
 
     #[test]
     fn register_contributes_the_resource_permission_persister_and_picker() {
         let module = crate::LocationModule;
         let mut registry = Registry::new();
-        // The framework stamps the owner before each module's register(); mirror
-        // that here so add() has an active owner to attribute contributions to.
-        registry.set_owner(module.id());
-        module.register(&mut registry);
+        laterite_admin::manifest::register(&module, &mut registry);
 
         let resources = registry.take::<Resource>();
         assert_eq!(resources.len(), 1);

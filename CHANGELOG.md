@@ -7,6 +7,10 @@ bump is breaking and a patch is additive.
 
 ## [Unreleased]
 
+### Breaking
+
+- Requires Laterite 0.13: the plugin declares itself in `plugin.yaml`, lists its versions in `updates/version.yaml`, and keeps its descriptors in `descriptors/`.
+
 ### Added
 
 - Features by place: a module declares a `LocationFeature`, each place says On, Off or follows its parent, and `features::enabled` answers by the nearest place that says. `features::Open` is built in, and a place's page shows every feature with its switch.

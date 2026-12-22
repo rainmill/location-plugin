@@ -1,0 +1,9 @@
+code: rainmill.location
+name: Location
+description: A curated tree of places with alternative names and lookup.
+author: Rainmill
+icon: map-pin
+homepage: https://github.com/rainmill/location-plugin
+license: MIT OR Apache-2.0
+requires:
+  database_optional: [pg_trgm]

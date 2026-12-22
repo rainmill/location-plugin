@@ -1,0 +1,13 @@
+# Each version, oldest first: what changed, and the migrations that came
+# with it. The newest is the version in Cargo.toml. `lat make:migration`
+# lists a new migration under `unreleased`; name the version when it ships.
+0.1.0:
+  note: First release.
+  migrations:
+    - 0001_create_location
+unreleased:
+  migrations:
+    - 0002_alias_search
+    - 0003_create_feature
+    - 0004_create_feature_default
+    - 0005_drop_feature_default

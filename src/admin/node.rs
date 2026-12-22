@@ -1,5 +1,5 @@
 //! The plugin's admin surface: the Locations screen as data in
-//! `admin/locations.yaml`, rendered by the framework's generic handlers, plus
+//! `descriptors/locations.yaml`, rendered by the framework's generic handlers, plus
 //! the two things the file names and Rust supplies: the node write handler
 //! ([`crate::admin::persist`], which maintains the ancestor closure the
 //! generic form cannot) and the node picker source.
@@ -7,7 +7,7 @@
 use std::sync::Arc;
 
 use laterite_admin::picker::{PickerError, PickerNode, PickerSource, PickerSourceReg};
-use laterite_admin::{Permission, Resource};
+use laterite_admin::Permission;
 use laterite_core::strata::async_trait;
 use laterite_core::validation::ErrorBag;
 use laterite_core::{t, Db, ModelListener, ModelListenerReg, Op, Record, SaveCx};
@@ -30,11 +30,6 @@ pub(crate) const NODE_KEY: &str = "rainmill.location.node";
 pub(crate) fn permission() -> Permission {
     Permission::new(MANAGE, "Manage locations", "Location")
         .roles([laterite_admin::ROLE_ADMIN, laterite_admin::ROLE_EDITOR])
-}
-
-/// The place-node resource, from `admin/locations.yaml`.
-pub(crate) fn resource() -> Resource {
-    laterite_admin::resource!("admin/locations.yaml")
 }
 
 /// The alias table, which the Also known as section edits.
@@ -131,7 +126,7 @@ mod tests {
 
     #[test]
     fn the_file_names_the_keys_rust_registers() {
-        let resource = resource();
+        let resource = laterite_admin::resource!("descriptors/locations.yaml");
         assert_eq!(resource.base_path, "/locations");
         assert_eq!(resource.permission.as_deref(), Some(MANAGE));
         assert_eq!(resource.list.entity, NODE_ENTITY);

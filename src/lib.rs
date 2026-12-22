@@ -14,7 +14,7 @@ pub mod migrations;
 mod schema;
 pub mod store;
 
-use laterite_core::{Capability, MigrationSet, Module, ModuleId, Registry};
+use laterite_core::{MigrationSet, Module, ModuleId, Registry};
 
 pub use admin::PlaceSource;
 
@@ -27,27 +27,28 @@ pub fn module() -> Box<dyn Module> {
 /// The Rainmill Location plugin.
 pub struct LocationModule;
 
+/// What `plugin.yaml` declares: the id, the name and what the plugin needs.
+fn manifest() -> &'static laterite_core::manifest::Manifest {
+    laterite_core::manifest!()
+}
+
 impl Module for LocationModule {
     fn id(&self) -> ModuleId {
-        ModuleId::new(migrations::MODULE_ID)
+        manifest().id()
+    }
+
+    fn manifest(&self) -> Option<&'static laterite_core::manifest::Manifest> {
+        Some(manifest())
     }
 
     fn migrations(&self) -> MigrationSet {
         migrations::migrations()
     }
 
-    /// Name search forgives a misspelling where `pg_trgm` is installed, and
-    /// matches by exact name, prefix and substring where it is not.
-    fn optional_db_capabilities(&self) -> &'static [Capability] {
-        const CAPS: &[Capability] = &[Capability::new("pg_trgm")];
-        CAPS
-    }
-
     fn register(&self, registry: &mut Registry) {
         use features::LocationRegistry;
         use laterite_admin::AdminRegistry;
         registry.add_permission(admin::permission());
-        registry.add_resource(admin::resource());
         registry.add_persister(admin::persister());
         registry.add_picker_source(admin::picker_source());
         registry.add(admin::alias_listener());
