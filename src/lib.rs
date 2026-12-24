@@ -48,7 +48,6 @@ impl Module for LocationModule {
     fn register(&self, registry: &mut Registry) {
         use features::LocationRegistry;
         use laterite_admin::AdminRegistry;
-        registry.add_permission(admin::permission());
         registry.add_persister(admin::persister());
         registry.add_picker_source(admin::picker_source());
         registry.add(admin::alias_listener());

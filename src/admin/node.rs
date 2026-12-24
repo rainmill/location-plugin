@@ -7,7 +7,6 @@
 use std::sync::Arc;
 
 use laterite_admin::picker::{PickerError, PickerNode, PickerSource, PickerSourceReg};
-use laterite_admin::Permission;
 use laterite_core::strata::async_trait;
 use laterite_core::validation::ErrorBag;
 use laterite_core::{t, Db, ModelListener, ModelListenerReg, Op, Record, SaveCx};
@@ -25,12 +24,6 @@ pub(crate) const NODE_ENTITY: &str = "rainmill_location_node";
 /// live in separate registries, so one dotted name serves both). The file names
 /// it as `persist`, as the tree's `source` and as the parent field's `source`.
 pub(crate) const NODE_KEY: &str = "rainmill.location.node";
-
-/// The permission the plugin registers.
-pub(crate) fn permission() -> Permission {
-    Permission::new(MANAGE, "Manage locations", "Location")
-        .roles([laterite_admin::ROLE_ADMIN, laterite_admin::ROLE_EDITOR])
-}
 
 /// The alias table, which the Also known as section edits.
 pub(crate) const ALIAS_ENTITY: &str = "rainmill_location_alias";

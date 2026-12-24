@@ -9,7 +9,7 @@ mod persist;
 
 pub(crate) use features::screen as features_screen;
 pub use node::PlaceSource;
-pub(crate) use node::{alias_listener, permission, picker_source};
+pub(crate) use node::{alias_listener, picker_source};
 pub(crate) use persist::persister;
 
 #[cfg(test)]

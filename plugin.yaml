@@ -7,3 +7,7 @@ homepage: https://github.com/rainmill/location-plugin
 license: MIT OR Apache-2.0
 requires:
   database_optional: [pg_trgm]
+permissions:
+  rainmill.location.manage:
+    label: Manage locations
+    roles: [admin, editor]
